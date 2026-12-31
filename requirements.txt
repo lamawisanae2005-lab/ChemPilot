@@ -6,3 +6,4 @@ streamlit-ketcher
 reportlab
 joblib
 scikit-learn
+google-genai
