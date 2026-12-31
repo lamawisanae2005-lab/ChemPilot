@@ -565,6 +565,75 @@ with tab3:
                 "biological or pharmacological activity."
             )
 
+with tab4:
+    st.header("🤖 Chat with ChemPilot")
+    st.write(
+        "Ask scientific questions about chemistry, "
+        "molecular properties, QSAR and cheminformatics."
+    )
+
+    if "chat_history" not in st.session_state:
+        st.session_state.chat_history = []
+
+    for message in st.session_state.chat_history:
+        with st.chat_message(message["role"]):
+            st.markdown(message["content"])
+
+    user_question = st.chat_input(
+        "Ask ChemPilot a scientific question..."
+    )
+
+    if user_question:
+        st.session_state.chat_history.append({
+            "role": "user",
+            "content": user_question
+        })
+
+        with st.chat_message("user"):
+            st.markdown(user_question)
+
+        with st.chat_message("assistant"):
+            with st.spinner("ChemPilot is thinking..."):
+                try:
+                    from google import genai
+
+                    api_key = st.secrets["GEMINI_API_KEY"]
+                    client = genai.Client(api_key=api_key)
+
+                    system_prompt = """
+                    You are ChemPilot, a scientific AI assistant
+                    specialized in chemistry, cheminformatics,
+                    molecular modeling and QSAR.
+
+                    Answer scientifically and clearly.
+                    Never invent experimental results or molecular
+                    predictions. Distinguish computational estimates
+                    from experimental measurements.
+                    """
+
+                    conversation = system_prompt + "\n\n"
+
+                    for msg in st.session_state.chat_history:
+                        conversation += (
+                            msg["role"] + ": "
+                            + msg["content"] + "\n"
+                        )
+
+                    response = client.models.generate_content(
+                        model="gemini-2.5-flash",
+                        contents=conversation
+                    )
+
+                    answer = response.text
+                    st.markdown(answer)
+
+                    st.session_state.chat_history.append({
+                        "role": "assistant",
+                        "content": answer
+                    })
+
+                except Exception as e:
+                    st.error(f"Gemini error: {e}")
 
 st.divider()
 st.caption("ChemPilot | RDKit • Python • Molecular Data Science")
