@@ -362,10 +362,11 @@ def generate_pdf_report(smiles, mol, data, predicted_logS):
     return buffer.getvalue()
 
 
-tab1, tab2, tab3 = st.tabs([
+tab1, tab2, tab3, tab4 = st.tabs([
     "🧬 Molecular Analysis",
     "⚖️ Molecular Comparison",
-    "🔬 Molecular Similarity"
+    "🔬 Molecular Similarity",
+    "🤖 ChemPilot AI Chat"
 ])
 
 
