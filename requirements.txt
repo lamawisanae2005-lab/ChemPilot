@@ -1,0 +1,6 @@
+streamlit
+pandas
+rdkit
+streamlit-ketcher
+reportlab
+joblib
